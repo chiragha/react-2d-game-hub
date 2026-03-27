@@ -1,0 +1,63 @@
+@import "tailwindcss";
+body{
+    background-color: #eaf2ff;
+}
+@keyframes videoFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-videoFade {
+  animation: videoFade 2.5s ease-in-out forwards;
+}
+
+
+.neon-border {
+  border-top: 2px solid rgba(255, 0, 100, 0.6);
+  box-shadow:
+    0 0 10px rgba(255, 0, 100, 0.6),
+    0 0 20px rgba(255, 0, 100, 0.4),
+    0 0 40px rgba(255, 0, 100, 0.2);
+  animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+  from {
+    box-shadow:
+      0 0 5px rgba(255, 0, 100, 0.5),
+      0 0 15px rgba(255, 0, 100, 0.3);
+  }
+  to {
+    box-shadow:
+      0 0 20px rgba(255, 0, 100, 0.9),
+      0 0 40px rgba(255, 0, 100, 0.6);
+  }
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 0, 100, 0.7);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}

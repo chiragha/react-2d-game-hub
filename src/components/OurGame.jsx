@@ -1,0 +1,173 @@
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import cardleft from "../assets/cardleft.avif"; // use high-quality image
+import cardright from "../assets/cardright.avif"; // use high-quality image
+import bgImage from "../assets/ourgame.png"; // use high-quality image
+import floatingChar from "../assets/cute.avif";
+
+export default function OurGame() {
+  const ref = useRef();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  // 🔥 Cinematic zoom (starts zoomed → settles)
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    [1, 1.3, 1], // 👈 normal → zoom in → zoom out
+  );
+
+  // 🎯 Slight blur to sharp
+
+  // ✨ Text parallax
+  const yText = useTransform(scrollYProgress, [0, 1], [100, -100]);
+
+  // opacity smooth
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.6, 1, 0.9]);
+
+  return (
+    <section ref={ref} className="min-h-screen relative pb-20">
+      {/* STICKY WRAPPER */}
+      <div className="sticky top-0 h-full overflow-hidden">
+        {/* 🔥 BACKGROUND IMAGE */}
+        <motion.img
+          src={bgImage}
+          alt="Our Games"
+          style={{
+            scale,
+          }} // 👈 IMPORTANT
+          className="w-full h-full object-cover"
+        />
+        <div className="sm:hidden absolute top-10 w-full text-center text-white z-10">
+          <h2 className="text-2xl font-bold">Our Games</h2>
+        </div>
+
+        {/* 💻 Desktop text */}
+        <motion.div
+          style={{ y: yText }}
+          className="hidden sm:flex absolute md:text-8xl sm:text-3xl inset-0 flex-col items-center justify-center text-white text-center px-4 z-10"
+        >
+          <span className="bg-[#9b00e8] italic text-white px-4 py-2 rounded-full mr-2">
+            Our Gamers
+          </span>
+          <span className="text-[#00204c]">For Gamers</span>
+        </motion.div>
+
+        <motion.div
+          className="
+    absolute 
+    top-1/2 
+    left-1/2 -translate-x-1/2   // 📱 center on mobile
+    md:left-auto md:right-10 md:translate-x-0  // 💻 right on desktop
+    z-20
+  "
+          style={{ translateY: "-50%" }}
+          animate={{ y: [0, -12, 0, 10, 0] }}
+          transition={{
+            duration: 4,
+            ease: "easeInOut",
+            repeat: Infinity,
+          }}
+        >
+          <motion.img
+            src={floatingChar}
+            alt="floating character"
+            className="w-28 sm:w-32 md:w-56 pointer-events-none"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+          />
+        </motion.div>
+
+        {/* 🎮 FLOATING CARDS */}
+        <div
+          className="
+  absolute top-0 w-full h-full z-10 px-4
+  flex flex-col justify-between items-center   
+  md:block                                    
+"
+        >
+          {/* One CARD */}
+          <motion.div
+            initial={{ opacity: 0, x: -100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            whileHover={{ scale: 1.05 }}
+            className="
+    relative md:absolute   // 📱 relative | 💻 absolute
+    md:left-10 md:top-1/6
+    flex gap-2 cursor-pointer 
+    bg-white/90 backdrop-blur-md 
+    p-4 md:p-6 
+    rounded-2xl 
+    w-[90%] max-w-xs md:w-64 
+    shadow-xl border-l-4 border-red-500
+  "
+          >
+            <motion.img
+              src={cardleft}
+              className="w-16 h-16 md:w-22 md:h-18 object-cover rounded-xl"
+            />
+            <h3 className="font-bold text-sm md:text-lg text-red-500">
+              Game One
+            </h3>
+          </motion.div>
+     
+
+
+     {/* card three  */}
+          <motion.div
+            initial={{ opacity: 0, x: -100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            whileHover={{ scale: 1.05 }}
+            className="
+    relative md:absolute   
+    md:left-10 md:top-1/3
+    flex gap-2 cursor-pointer 
+    bg-white/90 backdrop-blur-md 
+    p-4 md:p-6 
+    rounded-2xl 
+    w-[90%] max-w-xs md:w-64 
+    shadow-xl border-l-4 border-red-500
+  "
+          >
+            <motion.img
+              src={cardleft}
+              className="w-16 h-16 md:w-22 md:h-18 object-cover rounded-xl"
+            />
+            <h3 className="font-bold text-sm md:text-lg text-red-500">
+              Game Three
+            </h3>
+          </motion.div>
+
+          {/* Two CARD */}
+          <motion.div
+            initial={{ opacity: 0, x: 100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            whileHover={{ scale: 1.05 }}
+            className="relative md:absolute md:right-6 lg:right-10   // 👈 responsive margin from right
+  md:top-2/3 flex gap-2 cursor-pointer bg-black/80 text-white backdrop-blur-md 
+  p-4 md:p-6 rounded-2xl w-[90%] max-w-xs md:w-56 md:h-32 shadow-xl border-r-4 border-purple-500
+"
+          >
+            <motion.img
+              src={cardright}
+              className="w-16 h-16 md:w-22 md:h-18 object-cover rounded-xl"
+            />
+            <h3 className="font-bold text-sm md:text-md text-purple-400">
+              Game Two
+            </h3>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
