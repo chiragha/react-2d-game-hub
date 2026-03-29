@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
-import redBg from "../assets/gamesection.avif";
+import dragon from "../assets/gamesection.avif";
+import robo from "../assets/gamer.avif";
+import gunmen from "../assets/gunmen.avif";
 import mobile from "../assets/mobile.avif"; // PNG recommended
 import gameScreen from "../assets/inmobile.avif";
 import Navbar from "../components/Navbar";
@@ -83,7 +85,7 @@ export default function GamesPage() {
             {/* ✅ BACKGROUND IMAGE */}
             <div
               className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${redBg})` }}
+              style={{ backgroundImage: `url(${gunmen})` }}
             />
             <div className="absolute inset-0 bg-black/30"></div>
 
@@ -192,7 +194,7 @@ export default function GamesPage() {
             {/* ✅ BACKGROUND IMAGE */}
             <div
               className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${redBg})` }}
+              style={{ backgroundImage: `url(${dragon})` }}
             />
             <div className="absolute inset-0 bg-black/30"></div>
 
@@ -278,7 +280,7 @@ export default function GamesPage() {
             {/* ✅ BACKGROUND IMAGE */}
             <div
               className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${redBg})` }}
+              style={{ backgroundImage: `url(${robo})` }}
             />
             <div className="absolute inset-0 bg-black/30"></div>
 

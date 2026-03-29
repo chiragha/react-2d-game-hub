@@ -4,16 +4,17 @@ export default function BlueSection() {
   return (
     <section
       className="
-    relative w-full 
-    min-h-[500px] md:h-[600px]  
+    relative w-full z-20
+    min-h-[400px] md:h-[500px]  
     bg-cover bg-center 
     flex items-center
-    py-16 md:py-0               
+    py-16 pt-32 md:pt-24 md:py-0               
   "
       style={{
         backgroundImage: `url(${blueBg})`,
       }}
     >
+      <div className="absolute top-0 left-0 w-full h-10 bg-[#yourBlueColor] z-30 md:hidden"></div>
       {/* CONTAINER */}
      <div className="
   max-w-6xl mx-auto w-full px-6 
@@ -22,7 +23,7 @@ export default function BlueSection() {
   gap-10
 ">
         {/* 📩 LEFT: GET IN TOUCH (OVERLAP CARD) */}
-        <div className="w-full md:w-[420px] relative -mt-72 z-20">
+        <div className="w-full md:w-[420px] relative -mt-32 md:-mt-[26rem] md:-translate-y-40 z-20">
           <div className="bg-white p-6 rounded-xl shadow-lg">
             <h2 className="text-lg font-semibold mb-2">Get in Touch</h2>
 

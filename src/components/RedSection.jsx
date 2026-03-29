@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function RedSection() {
   return (
     <section
-      className="relative w-full h-[600px] z-20 bg-cover bg-center flex items-center  pb-20 md:pb-0"
+      className="relative w-full h-[600px] z-10 bg-cover overflow-visible bg-center flex items-center  pb-20 md:pb-0"
       style={{
         backgroundImage: `url(${redBg})`,
       }}
@@ -19,36 +19,34 @@ export default function RedSection() {
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
             It takes the world's best talent to change the game.
           </h1>
-
-          <button className="bg-yellow-300 text-black px-6 py-3 rounded-md font-medium hover:scale-105 transition">
-            Explore Careers
-          </button>
         </div>
 
-        {/* RIGHT IMAGE */}
         {/* RIGHT IMAGE (Animated) */}
-        <div
-          className="
-  relative md:absolute
-  top-20 z-0
-  md:top-auto md:bottom-0 md:right-10 md:z-10
- w-[250px] sm:w-[300px] md:w-[350px]
-  flex justify-center
-"
-        >
-          <motion.img
-            src={character}
-            alt="character"
-            className="w-full max-w-[400px] md:max-w-[500px]"
-            initial={{ y: 150, opacity: 0, scale: 0.9, filter: "blur(4px)" }}
-            whileInView={{ y: 0, opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{
-              duration: 1,
-              ease: "easeOut",
-            }}
-            viewport={{ once: true }}
-          />
-        </div>
+        <motion.div
+  className="
+    absolute
+    left-1/2 -translate-x-1/2   // 📱 center on mobile
+   bottom-[-20px] sm:bottom-[-30px] md:bottom-0             // 📱 push behind next section
+    z-10
+
+    md:left-auto md:right-10 md:translate-x-0
+    md:bottom-0                 // 💻 normal position
+    md:z-20
+
+    w-[220px] sm:w-[260px] md:w-[350px]
+    pointer-events-none
+  "
+  initial={{ y: 200, opacity: 0 }}
+  whileInView={{ y: 0, opacity: 1 }}
+  transition={{ duration: 1 }}
+  viewport={{ once: true }}
+>
+  <motion.img
+    src={character}
+    alt="character"
+    className="w-full"
+  />
+</motion.div>
       </div>
     </section>
   );

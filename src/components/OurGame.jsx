@@ -29,9 +29,12 @@ export default function OurGame() {
   const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.6, 1, 0.9]);
 
   return (
-    <section ref={ref} className="min-h-screen relative pb-20">
+   <section 
+  ref={ref} 
+  className="relative h-[200vh] md:h-[180vh]"
+>
       {/* STICKY WRAPPER */}
-      <div className="sticky top-0 h-full overflow-hidden">
+      <div className="sticky top-0 h-screen overflow-hidden">
         {/* 🔥 BACKGROUND IMAGE */}
         <motion.img
           src={bgImage}
@@ -56,22 +59,23 @@ export default function OurGame() {
           <span className="text-[#00204c]">For Gamers</span>
         </motion.div>
 
-        <motion.div
-          className="
+       <motion.div
+  className="
+    hidden md:block  
     absolute 
-    top-1/2 
-    left-1/2 -translate-x-1/2   // 📱 center on mobile
-    md:left-auto md:right-10 md:translate-x-0  // 💻 right on desktop
-    z-20
+    top-24 md:top-28 lg:top-36
+    left-1/2 -translate-x-1/2
+    md:left-auto md:right-10 md:translate-x-0
+    z-20 pointer-events-none
   "
-          style={{ translateY: "-50%" }}
-          animate={{ y: [0, -12, 0, 10, 0] }}
-          transition={{
-            duration: 4,
-            ease: "easeInOut",
-            repeat: Infinity,
-          }}
-        >
+  style={{ translateY: "-50%" }}
+  animate={{ y: [0, -12, 0, 10, 0] }}
+  transition={{
+    duration: 4,
+    ease: "easeInOut",
+    repeat: Infinity,
+  }}
+>
           <motion.img
             src={floatingChar}
             alt="floating character"
@@ -85,86 +89,78 @@ export default function OurGame() {
         {/* 🎮 FLOATING CARDS */}
         <div
           className="
-  absolute top-0 w-full h-full z-10 px-4
-  flex flex-col justify-between items-center   
-  md:block                                    
+  absolute top-0 w-full h-full z-30 px-4
+  grid grid-cols-1 gap-6 place-items-center   // 📱 clean stack
+  md:block                                    // 💻 switch to absolute
 "
         >
-          {/* One CARD */}
+          {/* CARD 1 */}
           <motion.div
-            initial={{ opacity: 0, x: -100 }}
+            initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.6 }}
+            whileHover={{
+              scale: 1.07,
+              boxShadow: "0px 10px 40px rgba(0,0,0,0.4)",
+            }}
             className="
-    relative md:absolute   // 📱 relative | 💻 absolute
-    md:left-10 md:top-1/6
-    flex gap-2 cursor-pointer 
-    bg-white/90 backdrop-blur-md 
-    p-4 md:p-6 
-    rounded-2xl 
-    w-[90%] max-w-xs md:w-64 
-    shadow-xl border-l-4 border-red-500
-  "
+      md:absolute md:left-10 md:top-1/4
+      flex items-center gap-3
+      bg-white/90 backdrop-blur-md 
+      p-4 md:p-6 
+      rounded-2xl 
+      w-[90%] max-w-xs md:w-64 
+      shadow-2xl border-l-4 border-red-500
+    "
           >
-            <motion.img
-              src={cardleft}
-              className="w-16 h-16 md:w-22 md:h-18 object-cover rounded-xl"
-            />
-            <h3 className="font-bold text-sm md:text-lg text-red-500">
-              Game One
-            </h3>
-          </motion.div>
-     
-
-
-     {/* card three  */}
-          <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            whileHover={{ scale: 1.05 }}
-            className="
-    relative md:absolute   
-    md:left-10 md:top-1/3
-    flex gap-2 cursor-pointer 
-    bg-white/90 backdrop-blur-md 
-    p-4 md:p-6 
-    rounded-2xl 
-    w-[90%] max-w-xs md:w-64 
-    shadow-xl border-l-4 border-red-500
-  "
-          >
-            <motion.img
-              src={cardleft}
-              className="w-16 h-16 md:w-22 md:h-18 object-cover rounded-xl"
-            />
-            <h3 className="font-bold text-sm md:text-lg text-red-500">
-              Game Three
-            </h3>
+            <img src={cardleft} className="w-16 h-16 rounded-xl object-cover" />
+            <h3 className="font-bold text-lg text-red-500">Game One</h3>
           </motion.div>
 
-          {/* Two CARD */}
+          {/* CARD 2 */}
           <motion.div
-            initial={{ opacity: 0, x: 100 }}
+            initial={{ opacity: 0, x: 80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            whileHover={{ scale: 1.05 }}
-            className="relative md:absolute md:right-6 lg:right-10   // 👈 responsive margin from right
-  md:top-2/3 flex gap-2 cursor-pointer bg-black/80 text-white backdrop-blur-md 
-  p-4 md:p-6 rounded-2xl w-[90%] max-w-xs md:w-56 md:h-32 shadow-xl border-r-4 border-purple-500
-"
+            transition={{ duration: 0.6 }}
+            whileHover={{ scale: 1.07, rotate: 1 }}
+            className="
+      md:absolute md:right-10 md:top-1/2
+      flex items-center gap-3
+      bg-black/80 text-white backdrop-blur-md 
+      p-4 md:p-6 
+      rounded-2xl 
+      w-[90%] max-w-xs md:w-60
+      shadow-2xl border-r-4 border-purple-500
+    "
           >
-            <motion.img
+            <img
               src={cardright}
-              className="w-16 h-16 md:w-22 md:h-18 object-cover rounded-xl"
+              className="w-16 h-16 rounded-xl object-cover"
             />
-            <h3 className="font-bold text-sm md:text-md text-purple-400">
-              Game Two
-            </h3>
+            <h3 className="font-bold text-md text-purple-400">Game Two</h3>
+          </motion.div>
+
+          {/* CARD 3 */}
+          <motion.div
+            initial={{ opacity: 0, x: -80 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            whileHover={{ scale: 1.07, rotate: -1 }}
+            className="
+      md:absolute md:left-16 md:bottom-20
+      flex items-center gap-3
+      bg-white/90 backdrop-blur-md 
+      p-4 md:p-6 
+      rounded-2xl 
+      w-[90%] max-w-xs md:w-64 
+      shadow-2xl border-l-4 border-red-500
+    "
+          >
+            <img src={cardleft} className="w-16 h-16 rounded-xl object-cover" />
+            <h3 className="font-bold text-lg text-red-500">Game Three</h3>
           </motion.div>
         </div>
       </div>
