@@ -4,6 +4,9 @@ import cardleft from "../assets/cardleft.avif"; // use high-quality image
 import cardright from "../assets/cardright.avif"; // use high-quality image
 import bgImage from "../assets/ourgame.png"; // use high-quality image
 import floatingChar from "../assets/cute.avif";
+import { Link } from "react-router-dom";
+import dog2 from "../assets/dog-duck2.png";
+
 
 export default function OurGame() {
   const ref = useRef();
@@ -29,10 +32,7 @@ export default function OurGame() {
   const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.6, 1, 0.9]);
 
   return (
-   <section 
-  ref={ref} 
-  className="relative h-[200vh] md:h-[180vh]"
->
+    <section ref={ref} className="relative h-[200vh] md:h-[180vh]">
       {/* STICKY WRAPPER */}
       <div className="sticky top-0 h-screen overflow-hidden">
         {/* 🔥 BACKGROUND IMAGE */}
@@ -59,8 +59,8 @@ export default function OurGame() {
           <span className="text-[#00204c]">For Gamers</span>
         </motion.div>
 
-       <motion.div
-  className="
+        <motion.div
+          className="
     hidden md:block  
     absolute 
     top-24 md:top-28 lg:top-36
@@ -68,14 +68,14 @@ export default function OurGame() {
     md:left-auto md:right-10 md:translate-x-0
     z-20 pointer-events-none
   "
-  style={{ translateY: "-50%" }}
-  animate={{ y: [0, -12, 0, 10, 0] }}
-  transition={{
-    duration: 4,
-    ease: "easeInOut",
-    repeat: Infinity,
-  }}
->
+          style={{ translateY: "-50%" }}
+          animate={{ y: [0, -12, 0, 10, 0] }}
+          transition={{
+            duration: 4,
+            ease: "easeInOut",
+            repeat: Infinity,
+          }}
+        >
           <motion.img
             src={floatingChar}
             alt="floating character"
@@ -95,28 +95,34 @@ export default function OurGame() {
 "
         >
           {/* CARD 1 */}
-          <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            whileHover={{
-              scale: 1.07,
-              boxShadow: "0px 10px 40px rgba(0,0,0,0.4)",
-            }}
-            className="
+          <Link to="/games/duck-hunt">
+            {" "}
+            <motion.div
+              initial={{ opacity: 0, x: -80 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              whileHover={{
+                scale: 1.07,
+                boxShadow: "0px 10px 40px rgba(0,0,0,0.4)",
+              }}
+              className="
       md:absolute md:left-10 md:top-1/4
       flex items-center gap-3
-      bg-white/90 backdrop-blur-md 
+      bg-black/60 backdrop-blur-md 
       p-4 md:p-6 
       rounded-2xl 
       w-[90%] max-w-xs md:w-64 
       shadow-2xl border-l-4 border-red-500
     "
-          >
-            <img src={cardleft} className="w-16 h-16 rounded-xl object-cover" />
-            <h3 className="font-bold text-lg text-red-500">Game One</h3>
-          </motion.div>
+            >
+              <img
+                src={dog2}
+                className="w-16 h-16 rounded-xl object-cover"
+              />
+              <h3 className="font-bold text-lg text-red-500">Duck Hunt</h3>
+            </motion.div>
+          </Link>
 
           {/* CARD 2 */}
           <motion.div
