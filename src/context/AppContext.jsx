@@ -1,6 +1,6 @@
 // context/AppContext.jsx
 import { createContext, useContext, useState } from "react";
-import Kipon from "../assets/Kipon.avif";
+import duck_hunt from "../assets/duck_hunt.jpeg";
 import Robotrix from "../assets/Robotrix.avif";
 import Kiponn from "../assets/Kipon.avif";
 
@@ -13,9 +13,9 @@ export const AppProvider = ({ children }) => {
 const [games] = useState([
   {
     id: 1,
-    title: "Kipon",
+    title: "Duck-Hunt",
     category: "Casual - Free",
-    image: Kipon,
+    image: duck_hunt,
   },
   {
     id: 2,
